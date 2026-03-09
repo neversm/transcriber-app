@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universal Handwriting Transcriber</title>
+    <!-- Links to our CSS file -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Handwriting Transcriber</h1>
+        <p>Upload a PDF or an Image (PNG/JPG) to extract text using Groq Llama 3.2 Vision.</p>
+        
+        <div class="upload-section">
+            <input type="file" id="fileInput" accept=".pdf, .png, .jpg, .jpeg" />
+            
+            <!-- Placeholders for dynamically rendering the proper preview -->
+            <img id="imagePreview" src="" alt="Image Preview" style="display: none;">
+            <iframe id="pdfPreview" src="" style="display: none;" title="PDF Preview"></iframe>
+            
+            <button id="transcribeBtn">Transcribe Document</button>
+            <div id="loading" style="display: none;">Transcribing... Please wait.</div>
+        </div>
+
+        <div class="output-section">
+            <textarea id="outputText" placeholder="Your transcribed text will appear here..." readonly></textarea>
+            <button id="copyBtn">Copy Text</button>
+        </div>
+    </div>
+
+    <!-- Links to our JavaScript file -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
